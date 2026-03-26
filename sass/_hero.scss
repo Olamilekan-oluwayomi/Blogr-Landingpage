@@ -1,0 +1,52 @@
+@use "variables" as *;
+
+.hero {
+  padding-top: 10rem;
+  padding-bottom: 10rem;
+  text-align: center;
+}
+
+.btn-container {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+.btn:link,
+.btn:visited {
+  text-decoration: none;
+  font-family: $font-ubuntu;
+  font-size: 1.2rem;
+  text-transform: capitalize;
+  border: 1px solid $white;
+  display: inline-block;
+  padding: 1.6rem 2rem;
+  border-radius: 100rem;
+  font-weight: 500;
+}
+
+.btn--primary:link,
+.btn--primary:visited {
+  background-color: $white;
+  color: $red-500;
+  transition: all 0.3s;
+
+  &:hover,
+  &:active {
+    background: none;
+    color: $white;
+  }
+}
+
+.btn--secondary:link,
+.btn--secondary:visited {
+  color: $white;
+  transition: all 0.3s;
+
+  &:hover,
+  &:active {
+    color: $red-500;
+    background-color: $white;
+  }
+}

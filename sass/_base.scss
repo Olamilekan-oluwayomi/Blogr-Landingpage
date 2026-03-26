@@ -1,0 +1,29 @@
+@use "variables" as *;
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+
+  @media screen and (min-width: $tablet) {
+    font-size: 75%;
+  }
+}
+
+.container {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+// In _base.scss
+.hidden {
+  display: none;
+}

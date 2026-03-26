@@ -1,0 +1,79 @@
+@use "variables" as *;
+
+.heading-1 {
+  font-family: $font-overpass;
+  font-size: 3.2rem;
+  color: $white;
+  font-weight: 300;
+
+  @media screen and (min-width: $tab-mini) {
+    font-size: 4.8rem;
+  }
+}
+
+.heading-2 {
+  font-family: $font-overpass;
+  font-size: 2.8rem;
+  color: $blue-900;
+}
+
+.white-text {
+  color: $white;
+}
+
+.heading-2.white-text {
+  font-size: 4rem;
+
+  @media screen and (min-width: $desktop) {
+    font-size: 3rem;
+  }
+}
+
+.heading-3 {
+  font-family: $font-overpass;
+  font-size: 2.5rem;
+  color: $blue-900;
+}
+
+.heading-4 {
+  font-family: $font-overpass;
+  font-size: 1.8rem;
+  color: $white;
+}
+
+.paragraph-1 {
+  font-family: $font-ubuntu;
+  color: $white;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.paragraph-2 {
+  font-family: $font-ubuntu;
+  color: $gray-600;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.paragraph-2.white-text {
+  font-size: 2rem;
+  color: $white;
+}
+
+.mb-sm {
+  margin-bottom: 2rem;
+}
+
+.mb-md {
+  margin-bottom: 4rem;
+}
+.mb-lg {
+  margin-bottom: 6rem;
+}
+
+.pd-sm {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}

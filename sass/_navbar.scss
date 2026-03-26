@@ -1,0 +1,273 @@
+@use "variables" as *;
+
+.hero-wrapper {
+  background-image:
+    linear-gradient(145deg, rgba($orange-300, 0.8), rgba($red-550, 0.9)),
+    url("../images/bg-pattern-intro-mobile.svg");
+  background-position: 35% 35%;
+  background-size: 350%;
+  border-bottom-left-radius: 10rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  height: 10rem;
+  padding-inline: 1.5rem;
+
+  @media screen and (min-width: $desktop) {
+    padding-inline: 3rem;
+  }
+
+  position: relative;
+
+  &__btn {
+    background: none;
+    border: 1px solid $white;
+    padding: 1rem;
+
+    display: flex;
+    align-items: center;
+
+    @media screen and (min-width: $desktop) {
+      display: none;
+    }
+  }
+
+  &__btn .icon-close {
+    display: none;
+  }
+
+  &__btn.active .icon-close {
+    display: block;
+  }
+
+  &__btn.active .icon-open {
+    display: none;
+  }
+}
+
+.navigation__list {
+  position: absolute;
+  top: -50rem; // how far from the top of the header?
+  left: 50%; // start from center
+  transform: translateX(-50%); // pull back to truly center it
+  width: 85%; // check the design
+  border-radius: 0.5rem;
+  background-color: $white;
+  padding: 3rem;
+  box-shadow: 0 2rem 4rem rgba(#000, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.5s;
+
+  &.menu-open {
+    top: 10rem;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+  }
+
+  @media screen and (min-width: $desktop) {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transform: none;
+    background-color: transparent;
+    box-shadow: none;
+    width: auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    flex: 1;
+    margin-left: 3rem;
+  }
+}
+
+.navigation__links,
+.dropdown {
+  list-style: none;
+}
+
+.navigation__links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: $font-ubuntu;
+  border-bottom: 1px solid $gray-600;
+  padding-bottom: 2rem;
+
+  @media screen and (min-width: $desktop) {
+    flex-direction: row;
+    border-bottom: none;
+    padding-bottom: 0;
+    gap: 2rem;
+  }
+
+  .navigation__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 1.5rem;
+
+    @media screen and (min-width: $desktop) {
+      width: auto;
+      position: relative;
+    }
+  }
+
+  button {
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $blue-900;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 700;
+
+    @media screen and (min-width: $desktop) {
+      color: $white;
+    }
+  }
+
+  button:hover {
+    color: $purple-950;
+  }
+
+  .icon-arrow--light {
+    display: none;
+  }
+
+  @media screen and (min-width: $desktop) {
+    .icon-arrow--dark {
+      display: none;
+    }
+    .icon-arrow--light {
+      display: block;
+    }
+  }
+
+  .dropdown {
+    display: flex;
+    font-family: $font-ubuntu;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: rgba($gray-600, 0.1);
+    padding: 2rem;
+    width: 80%;
+    transition: all 0.4s;
+
+    @media screen and (min-width: $desktop) {
+      position: absolute;
+      top: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15rem;
+      background-color: $white;
+      box-shadow: 0 1rem 2rem rgba(#000, 0.2);
+      border-radius: 0.5rem;
+    }
+
+    &__item > a:link,
+    &__item > a:visited {
+      text-decoration: none;
+      color: $purple-950;
+      font-size: 1.5rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    &__item > a:hover,
+    &__item > a:active {
+      color: $orange-300;
+    }
+  }
+}
+
+.navigation__link .dropdown {
+  display: none;
+}
+
+.navigation__link.active .dropdown {
+  display: flex;
+}
+
+.navigation__link.active button .icon-arrow {
+  transform: rotate(180deg);
+}
+
+.header__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  font-family: $font-ubuntu;
+  margin-top: 2rem;
+
+  @media screen and (min-width: $desktop) {
+    flex-direction: row;
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .cta-nbg:link,
+  .cta-nbg:visited {
+    text-decoration: none;
+    color: $blue-900;
+    font-size: 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s;
+
+    @media screen and (min-width: $desktop) {
+      color: $white;
+    }
+  }
+
+  .cta-nbg:hover,
+  .cta-nbg:active {
+    color: $orange-300;
+
+    @media screen and (min-width: $desktop) {
+      color: $purple-950;
+    }
+  }
+
+  .cta-bg:link,
+  .cta-bg:visited {
+    text-decoration: none;
+    color: $white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 1.4rem 4rem;
+    border-radius: 100rem;
+    transition: all 0.5s;
+    background-image: linear-gradient(
+      to right,
+      rgba($orange-300, 0.8),
+      rgba($red-550, 0.9)
+    );
+  }
+
+  .cta-bg:hover,
+  .cta-bg:active {
+    background-image: linear-gradient(
+      to left,
+      rgba($orange-300, 0.8),
+      rgba($red-550, 0.9)
+    );
+    color: $purple-950;
+  }
+}
